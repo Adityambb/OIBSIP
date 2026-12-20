@@ -1,0 +1,32 @@
+# Run only on a server you control; supply a real DNS hostname and secrets in .env.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      CHAT_ENV: production
+      CHAT_DB: /data/chat.sqlite3
+      CHAT_SECRET: ${CHAT_SECRET:?Set CHAT_SECRET in local .env}
+      CHAT_DATA_KEY: ${CHAT_DATA_KEY:?Set CHAT_DATA_KEY in local .env}
+    volumes:
+      - chat_data:/data
+    expose:
+      - "8000"
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      CHAT_DOMAIN: ${CHAT_DOMAIN:?Set your real public hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+volumes:
+  chat_data:
+  caddy_data:
+  caddy_config:

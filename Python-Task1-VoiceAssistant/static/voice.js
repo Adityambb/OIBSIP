@@ -1,0 +1,10 @@
+"use strict";
+const $=id=>document.getElementById(id), log=$("conversation"), input=$("command"), status=$("status");
+function say(text){if($("speech").checked&&"speechSynthesis" in window){const u=new SpeechSynthesisUtterance(text);u.lang="en-IN";speechSynthesis.speak(u)}}
+function message(role,text,url){const box=document.createElement("div");box.className="message "+role;const label=document.createElement("span");label.textContent=role==="user"?"You":"Echo";const p=document.createElement("p");p.textContent=text;box.append(label,p);if(url&&url.startsWith("https://www.google.com/search?")){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open search results ↗";box.append(a)}log.append(box);log.scrollTop=log.scrollHeight}
+async function command(text){if(!text.trim())return;message("user",text);status.textContent="Thinking…";try{const r=await fetch("/api/command",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({command:text})});const d=await r.json();if(!r.ok)throw Error(d.error);message("assistant",d.reply,d.search_url);say(d.reply);status.textContent="Ready"}catch(e){status.textContent=e.message||"Connection unavailable"}}
+$("form").onsubmit=e=>{e.preventDefault();const v=input.value;input.value="";command(v)};
+$("examples").onclick=e=>{if(e.target.tagName==="BUTTON")command(e.target.textContent)};
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+$("mic").onclick=()=>{if(!Recognition){status.textContent="Speech recognition isn't supported here. Type a command instead.";return}const r=new Recognition();r.lang="en-IN";r.onstart=()=>status.textContent="Listening…";r.onresult=e=>command(e.results[0][0].transcript);r.onerror=e=>status.textContent="Microphone error: "+e.error;r.onend=()=>{if(status.textContent==="Listening…")status.textContent="Ready"};try{r.start()}catch(e){status.textContent="Could not start microphone."}};
+setInterval(async()=>{try{const r=await fetch("/api/reminders");if(!r.ok)return;const d=await r.json();d.reminders.forEach(m=>{message("assistant",m);say(m)})}catch{}},1000);

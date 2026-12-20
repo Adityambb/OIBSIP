@@ -1,0 +1,12 @@
+{
+  "name": "oibsip-build",
+  "private": true,
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "scripts": {
+    "build": "esbuild Python-Task4-WeatherApp/frontend/App.jsx --bundle --minify --legal-comments=linked --outfile=Python-Task4-WeatherApp/static/weather.bundle.js && esbuild Python-Task5-ChatApplication/frontend/App.jsx --bundle --minify --legal-comments=linked --outfile=Python-Task5-ChatApplication/static/chat.bundle.js"
+  }
+}

@@ -1,2 +1,51 @@
-# OIBSIP
-Five Python programming internship projects with documentation, automated tests, and practical interfaces.
+# OIBSIP — Python Programming
+
+**Aditya Kumar · Oasis Infobyte internship**
+
+Four original, locally runnable full-stack projects prepared with AI-assisted development, reflecting the Python Programming task guide. Each project is independent, with a Python backend and a responsive browser interface. Task numbers follow the official guide; Task 2 (BMI) is intentionally not included.
+
+| Task | Project | Frontend | Python backend | Run from project directory |
+|---|---|---|---|---|
+| 1 | [Echo — Voice Assistant](Python-Task1-VoiceAssistant) | HTML, CSS, JavaScript | Flask, command routing, optional microphone/TTS | `python voice_web.py` → port 5002 |
+| 3 | [Cipher — Password Generator](Python-Task3-PasswordGenerator) | HTML, CSS, JavaScript | Flask, secrets | `python password_web.py` → port 5003 |
+| 4 | [Atmos — Weather Dashboard](Python-Task4-WeatherApp) | React, CSS | Flask, Open-Meteo API | `python weather_web.py` → port 5001 |
+| 5 | [Threadline — Real-Time Chat](Python-Task5-ChatApplication) | React, CSS | Flask-SocketIO, SQLite | `python app.py` → port 5000 |
+
+## Setup
+
+Python 3.11+ recommended.
+
+```bash
+git clone https://github.com/Adityambb/OIBSIP.git
+cd OIBSIP
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS / Linux:
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+Open the port printed by the relevant app in a local browser. These are local demos; GitHub hosts the source, not the running Flask processes. Never expose Flask development servers directly to the public Internet.
+
+React bundles are checked in so Node is not required to run the apps. To rebuild from the JSX:
+
+```bash
+npm ci
+npm run build
+```
+
+## Architecture
+
+Each web interface uses Flask HTTP routes; the weather dashboard retrieves current data and forecasts through a dedicated API client. The password generator uses Python's cryptographic random generator; chat adds authenticated Socket.IO events, invitation-only membership and persistent encrypted SQLite message bodies. The voice assistant routes free-form commands through a reusable Python command engine and provides a typed fallback.
+
+## Quality and limitations
+
+- Automated Python tests cover validation, generated passwords, intent routing, reminder delivery, weather parsing/error responses, authentication, socket events, room separation and persistent history.
+- CI is configured to validate Python tests and React production builds.
+- Live weather uses Open-Meteo's non-commercial API; it requires internet access but no key.
+- Microphone and spoken replies require browser support, permissions and an audio device. Optional desktop voice/GUI modes have their own dependencies and are not required for the four web apps. The actual audio device and SMTP delivery must be confirmed separately.
+- Chat enforces invitation-only membership and encrypts message bodies at rest. It is not end-to-end encrypted or independently security-audited. A real HTTPS host and persistent disk are required for remote access; see the Chat deployment guide.
+- Do not store personal credentials in this repository or enter sensitive material in demos.
+
+See [testing and verification](docs/TESTING.md) and [demo checklist](docs/DEMO_CHECKLIST.md).
