@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verified() { return request.auth != null && request.auth.token.email_verified == true; }
+    function member(data) { return verified() && request.auth.uid in data.members; }
+    function accepted(roomId) {
+      let room = get(/databases/$(database)/documents/rooms/$(roomId)).data;
+      return member(room) && room.status == 'accepted';
+    }
+    match /rooms/{roomId} {
+      allow get: if member(resource.data);
+      allow list: if member(resource.data) && request.query.limit <= 50;
+      allow create: if verified()
+        && request.resource.data.keys().hasAll(['owner','invitee','members','name','status','created'])
+        && request.resource.data.keys().hasOnly(['owner','invitee','members','name','status','created'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.invitee is string
+        && request.resource.data.invitee.size() > 0 && request.resource.data.invitee.size() <= 128
+        && request.resource.data.invitee != request.auth.uid
+        && request.resource.data.members == [request.auth.uid, request.resource.data.invitee]
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 50
+        && request.resource.data.status == 'pending'
+        && request.resource.data.created == request.time;
+      allow update: if member(resource.data) && request.auth.uid == resource.data.invitee
+        && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['accepted','declined'];
+      allow delete: if false;
+      match /messages/{messageId} {
+        allow get: if accepted(roomId);
+        allow list: if accepted(roomId) && request.query.limit <= 100;
+        allow create: if accepted(roomId)
+          && request.resource.data.keys().hasAll(['sender','text','created'])
+          && request.resource.data.keys().hasOnly(['sender','text','created'])
+          && request.resource.data.sender == request.auth.uid
+          && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
+          && request.resource.data.created == request.time;
+        allow update: if false;
+        allow delete: if accepted(roomId) && resource.data.sender == request.auth.uid;
+      }
+    }
+  }
+}
