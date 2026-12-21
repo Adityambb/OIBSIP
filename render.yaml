@@ -1,0 +1,23 @@
+# Temporary test deployment only: SQLite accounts and messages can disappear on restart.
+services:
+  - type: web
+    name: threadline-demo
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: Python-Task5-ChatApplication
+    autoDeployTrigger: 'off'
+    buildCommand: pip install -r requirements.txt
+    startCommand: >-
+      export CHAT_DATA_KEY="$(python -c 'import os, hashlib, base64; print(base64.urlsafe_b64encode(hashlib.sha256(os.environ["CHAT_KEY_SEED"].encode()).digest()).decode())')";
+      exec gunicorn -w 1 --threads 12 --bind "0.0.0.0:$PORT" wsgi:app
+    healthCheckPath: /login
+    envVars:
+      - key: CHAT_ENV
+        value: production
+      - key: CHAT_DB
+        value: /tmp/threadline-demo.sqlite3
+      - key: CHAT_SECRET
+        generateValue: true
+      - key: CHAT_KEY_SEED
+        generateValue: true
