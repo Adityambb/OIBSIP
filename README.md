@@ -61,3 +61,13 @@ See [testing and verification](docs/TESTING.md) and [demo checklist](docs/DEMO_C
 Serve the browser editions locally with `python -m http.server 8093 --bind 127.0.0.1 --directory docs`. With Chrome installed and Playwright available via `python -m pip install playwright`, run `python tests/pages_smoke.py` in a second terminal. This checks a phone-sized viewport and uses a weather fixture for reproducibility.
 
 For a live chat test, open Threadline and select **Open second tab**. Send a message in each direction. To try another device, choose **Connect online** in the original tab, copy the invitation and have the guest open it and choose **Connect online**. The peer connection requires external signaling and compatible networks. There is no TURN relay or guaranteed remote connectivity. Browser messages do not persist. The Flask implementation has separate account, storage and room features.
+
+## Demonstrations and public project notes
+
+| Task | Interactive edition | Screen recording | LinkedIn |
+|---|---|---|---|
+| 1 | [Echo](https://adityambb.github.io/OIBSIP/?app=voice) | [Watch](https://adityambb.github.io/OIBSIP/demos/Aditya_Kumar_Task1.mp4) | [Project notes](https://www.linkedin.com/feed/update/urn:li:activity:7542694726655688704/) |
+| 2 | [Index](https://adityambb.github.io/OIBSIP/?app=bmi) | [Watch](https://adityambb.github.io/OIBSIP/demos/Aditya_Kumar_Task2.mp4) | [Project notes](https://www.linkedin.com/feed/update/urn:li:activity:7542694994097229825/) |
+| 3 | [Cipher](https://adityambb.github.io/OIBSIP/?app=password) | [Watch](https://adityambb.github.io/OIBSIP/demos/Aditya_Kumar_Task3.mp4) | [Project notes](https://www.linkedin.com/feed/update/urn:li:activity:7542695189711073280/) |
+| 4 | [Atmos](https://adityambb.github.io/OIBSIP/?app=weather) | [Watch](https://adityambb.github.io/OIBSIP/demos/Aditya_Kumar_Task4.mp4) | [Project notes](https://www.linkedin.com/feed/update/urn:li:activity:7542695266802425856/) |
+| 5 | [Threadline](https://adityambb.github.io/OIBSIP/?app=chat) | [Watch](https://adityambb.github.io/OIBSIP/demos/Aditya_Kumar_Task5.mp4) | [Project notes](https://www.linkedin.com/feed/update/urn:li:activity:7542695337992556544/) |

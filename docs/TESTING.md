@@ -1,6 +1,8 @@
 # Browser edition checks • 27 December 2026
 
-Checked on GitHub Pages in Chrome. Echo delivered a typed five-second reminder. Index returned 22.86 for 70 kg and 1.75 m. Cipher generated distinct 20-character examples. Atmos retrieved Kolkata conditions, hourly data and a five-day forecast and converted 19 °C to 66.2 °F. Threadline delivered a message and reply between tabs. Opening a host invitation succeeded but cross-device delivery remains unverified. Microphone capture, desktop BMI plotting and SMTP require separate checks.
+ 
+[Validation run](https://github.com/Adityambb/OIBSIP/actions/runs/52007233005) passed all 35 Python tests, the React builds and the five browser checks. The automated forecast test uses a fixture. The manual check used live data.
+Checked on GitHub Pages in Chrome. Echo delivered a typed five-second reminder. Index returned 22.86 for 70 kg and 1.75 m. Cipher generated distinct 20-character examples. Atmos retrieved Kolkata conditions, hourly data and a five-day forecast and converted 19 °C to 66.2 °F. Threadline delivered a message and reply between tabs. The online host obtained an invitation, but the guest connection timed out in the cloud browser. Use the second-tab demo for a reproducible test. Microphone capture, desktop BMI plotting and SMTP require separate checks.
 
 The Python BMI tests cover boundaries, input errors and per-profile SQLite history. See the repository README for the browser test command.
 

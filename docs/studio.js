@@ -5,7 +5,7 @@ const apps = [
  ['bmi','Index','BMICalculator','BMI calculator','Calculate an adult BMI and compare readings in this tab.','#e5f798','M9 51a34 34 0 0 1 68 0M43 51l19-23M15 51h5m46 0h5M43 24v-2'],
  ['password','Cipher','PasswordGenerator','Password generator','Choose a length and character set, then generate a sample locally.','#dcd2fc','M36 30a14 14 0 1 1 0-.1L77 30v13m-12-13v9'],
  ['weather','Atmos','WeatherApp','Weather dashboard','Look up current conditions and the five-day outlook by city.','#c4e6fb','M18 54a11 11 0 0 1 0-22 18 18 0 0 1 36-1 12 12 0 0 1 4 23ZM60 9v5m16 2-4 4m7 11h5'],
- ['chat','Threadline','ChatApplication','Real-time chat','Exchange messages across tabs or invite a friend to a peer session.','#ffd6b7','M8 9h55v30H32L19 51V39H8ZM38 48h16l13 11V48h12V21h-6']
+ ['chat','Threadline','ChatApplication','Real-time chat','Exchange messages across tabs. Online peer sessions are experimental.','#ffd6b7','M8 9h55v30H32L19 51V39H8ZM38 48h16l13 11V48h12V21h-6']
 ]
 function links(i) {
  return `<a href="demos/Aditya_Kumar_Task${i+1}.mp4">Video</a> <a href="https://github.com/Adityambb/OIBSIP/tree/main/Python-Task${i+1}-${apps[i][2]}">Source ↗</a>`
@@ -163,7 +163,7 @@ function chat(el){
  const link=location.href.split('#')[0]+'#'+room
  const channel=new BroadcastChannel('threadline-'+room)
  const peers=new Set(), seen=new Set()
- el.innerHTML=`<div class="row"><a id="tab" target="_blank" rel="noopener">Open second tab ↗</a><button id="peer">Connect online</button></div><p id="status" role="status">Local mode · Try two tabs in this browser.</p><div id="invite" hidden><input id="url" aria-label="Room invitation" readonly><button id="share">Copy invitation</button></div><label>Display name<input id="name" maxlength="24"></label><div id="messages" class="log" aria-live="polite"></div><form class="row"><input id="text" required maxlength="500" aria-label="Message" placeholder="Write a message"><button type="submit">Send</button></form><p>For online chat, the host connects first and shares the invitation. Guests open it and click Connect online. Keep the host tab open. Uses PeerJS signaling and direct WebRTC connections, which may expose network addresses to peers. Use trusted guests only. No identity checks or saved history.</p>`
+ el.innerHTML=`<div class="row"><a id="tab" target="_blank" rel="noopener">Open second tab ↗</a><button id="peer">Connect online</button></div><p id="status" role="status">Local mode · Try two tabs in this browser.</p><div id="invite" hidden><input id="url" aria-label="Room invitation" readonly><button id="share">Copy invitation</button></div><label>Display name<input id="name" maxlength="24"></label><div id="messages" class="log" aria-live="polite"></div><form class="row"><input id="text" required maxlength="500" aria-label="Message" placeholder="Write a message"><button type="submit">Send</button></form><p>For experimental online chat, the host connects first and shares the invitation. Guests open it and click Connect online. Keep the host tab open. Uses PeerJS signaling and direct WebRTC connections, which may expose network addresses to peers. Use trusted guests only. No identity checks or saved history.</p>`
  $('tab').href=link;$('url').value=link;$('name').value=invited?'Guest':'Host'
  $('share').onclick=()=>copy(link,$('share'))
  function receive(msg,source){
