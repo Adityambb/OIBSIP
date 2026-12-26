@@ -12,7 +12,7 @@ function links(i) {
 }
 const index = apps.findIndex(a => a[0]===new URLSearchParams(location.search).get('app'))
 if(index<0){
- main.innerHTML='<section><small>OIBSIP / Python Programming</small><h1>Five Python projects.</h1><p>Try the browser editions here, watch a walkthrough or explore the Python source.</p></section><div class="grid">'+apps.map(([id,name,dir,title,desc,color,path],i)=>
+ main.innerHTML='<section><small>OIBSIP / Python Programming</small><h1>Five Python projects.</h1><p>Try the browser editions here, watch a walkthrough or explore the Python source.</p><a class="btn" href="demos/Aditya_Kumar_Tasks1-5.mp4">Watch all five projects ↗</a></section><div class="grid">'+apps.map(([id,name,dir,title,desc,color,path],i)=>
  `<article><div class="art" style="--tone:${color}"><small>Task 0${i+1}</small><svg viewBox="0 0 90 66" aria-hidden="true"><path d="${path}"/></svg></div><h2>${name}</h2><b>${title}</b><p>${desc}</p><div class="row"><a class="btn" href="?app=${id}">Try app →</a>${links(i)}</div></article>`).join('')+'</div>'
 }else{
  const [,name,,title,desc]=apps[index]

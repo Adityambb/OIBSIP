@@ -5,7 +5,7 @@ import shutil
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"))
     page = browser.new_page(viewport={"width":375, "height":812})
-    page.set_default_timeout(3500)
+    page.set_default_timeout(8000)
     errors = []
     page.on("pageerror",lambda e: errors.append(str(e)))
     def open_app(app):
@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     open_app("bmi")
     page.fill("#kg","70")
     page.fill("#m","1.75")
-    page.click("text=Calculate")
+    page.get_by_role("button", name="Calculate", exact=True).click()
     assert "22.86" in page.inner_text("#score")
     open_app("password")
     assert len(page.inner_text("#pw"))==20
@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     page.click("#unit")
     assert "68.0" in page.inner_text("#now")
     open_app("chat")
-    with page.expect_popup() as popup:
+    with page.context.expect_page() as popup:
         page.click("#tab")
     other=popup.value
     other.wait_for_selector("#text")

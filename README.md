@@ -3,6 +3,8 @@
 **Aditya Kumar · Oasis Infobyte internship**
 
 [Open all five interactive demos and walkthroughs](https://adityambb.github.io/OIBSIP/)
+ 
+[Watch the complete walkthrough](https://adityambb.github.io/OIBSIP/demos/Aditya_Kumar_Tasks1-5.mp4)
 
 Five Python projects developed with AI assistance. The browser editions in docs/ run in JavaScript on GitHub Pages. The Python implementations below run locally. Browser chat supports local tabs and optional peer connections. For authenticated rooms and persistent history run the Python version.
 
@@ -53,3 +55,9 @@ Each web interface uses Flask HTTP routes; the weather dashboard retrieves curre
 
 See [testing and verification](docs/TESTING.md) and [demo checklist](docs/DEMO_CHECKLIST.md).
 
+
+## Running the browser checks
+
+Serve the browser editions locally with `python -m http.server 8093 --bind 127.0.0.1 --directory docs`. With Chrome installed and Playwright available via `python -m pip install playwright`, run `python tests/pages_smoke.py` in a second terminal. This checks a phone-sized viewport and uses a weather fixture for reproducibility.
+
+For a live chat test, open Threadline and select **Open second tab**. Send a message in each direction. To try another device, choose **Connect online** in the original tab, copy the invitation and have the guest open it and choose **Connect online**. The peer connection requires external signaling and compatible networks. There is no TURN relay or guaranteed remote connectivity. Browser messages do not persist. The Flask implementation has separate account, storage and room features.

@@ -1,3 +1,9 @@
+# Browser edition checks • 27 December 2026
+
+Checked on GitHub Pages in Chrome. Echo delivered a typed five-second reminder. Index returned 22.86 for 70 kg and 1.75 m. Cipher generated distinct 20-character examples. Atmos retrieved Kolkata conditions, hourly data and a five-day forecast and converted 19 °C to 66.2 °F. Threadline delivered a message and reply between tabs. Opening a host invitation succeeded but cross-device delivery remains unverified. Microphone capture, desktop BMI plotting and SMTP require separate checks.
+
+The Python BMI tests cover boundaries, input errors and per-profile SQLite history. See the repository README for the browser test command.
+
 # Verification report — 21 December 2026
 
 Local environment: Python 3.12, Flask, Flask-SocketIO, SQLite/WAL, Python Fernet authenticated encryption, React production bundles compiled via esbuild, Chromium automated real browser sessions.
@@ -14,3 +20,4 @@ Local environment: Python 3.12, Flask, Flask-SocketIO, SQLite/WAL, Python Fernet
 Re-run `python -m pytest -q` and `npm ci && npm run build` from the root. Optional real-browser test: install Playwright and Chromium, then run `python tests/browser_smoke.py --python /path/to/venv/python --chromium /path/to/chromium`. The browser test calls the real weather provider and requires internet access.
 
 Screenshots in the task-specific `evidence/` folders were captured from running browser applications, using demo-only accounts/passwords. GitHub CI is configured; only claim a hosted workflow passed once a successful run is visible.
+
