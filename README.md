@@ -2,11 +2,14 @@
 
 **Aditya Kumar · Oasis Infobyte internship**
 
-Four original, locally runnable full-stack projects prepared with AI-assisted development, reflecting the Python Programming task guide. Each project is independent, with a Python backend and a responsive browser interface. Task numbers follow the official guide; Task 2 (BMI) is intentionally not included.
+[Open all five interactive demos and walkthroughs](https://adityambb.github.io/OIBSIP/)
+
+Five Python projects developed with AI assistance. The browser editions in docs/ run in JavaScript on GitHub Pages. The Python implementations below run locally. Browser chat supports local tabs and optional peer connections. For authenticated rooms and persistent history run the Python version.
 
 | Task | Project | Frontend | Python backend | Run from project directory |
 |---|---|---|---|---|
 | 1 | [Echo — Voice Assistant](Python-Task1-VoiceAssistant) | HTML, CSS, JavaScript | Flask, command routing, optional microphone/TTS | `python voice_web.py` → port 5002 |
+| 2 | [Index — BMI Calculator](Python-Task2-BMICalculator) | CLI or Tk | Python, SQLite, matplotlib | `python main.py` or `python main.py --gui` |
 | 3 | [Cipher — Password Generator](Python-Task3-PasswordGenerator) | HTML, CSS, JavaScript | Flask, secrets | `python password_web.py` → port 5003 |
 | 4 | [Atmos — Weather Dashboard](Python-Task4-WeatherApp) | React, CSS | Flask, Open-Meteo API | `python weather_web.py` → port 5001 |
 | 5 | [Threadline — Real-Time Chat](Python-Task5-ChatApplication) | React, CSS | Flask-SocketIO, SQLite | `python app.py` → port 5000 |
@@ -49,3 +52,4 @@ Each web interface uses Flask HTTP routes; the weather dashboard retrieves curre
 - Do not store personal credentials in this repository or enter sensitive material in demos.
 
 See [testing and verification](docs/TESTING.md) and [demo checklist](docs/DEMO_CHECKLIST.md).
+
